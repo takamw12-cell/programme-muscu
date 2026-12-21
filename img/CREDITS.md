@@ -40,10 +40,14 @@ cuisine-europe.webp | Richard R | https://unsplash.com/photos/a-buffet-of-food-H
 cuisine-mixte.webp | Rumman Amin | https://unsplash.com/photos/assorted-type-foods-nKs-oXRGGEg | Unsplash License
 genre-femme.webp | Daniel Azmanov | https://unsplash.com/photos/a-woman-standing-in-a-gym-with-her-hands-on-her-hips-71qqQ0bcRko | Unsplash License
 genre-homme.webp | Shalom Ejiofor | https://unsplash.com/photos/a-man-wearing-a-red-shirt-and-headphones-6RxiZFCneWs | Unsplash License
+goal-forme-f.webp | Meagan Stone | https://unsplash.com/photos/a-woman-holding-a-kettle-in-a-gym-r951FqxHTao | Unsplash License
 goal-forme-h.webp | Marvin Meyer | https://unsplash.com/photos/man-sitting-on-exercise-mat-lxGF3OyQo6k | Unsplash License
 goal-forme.webp | SUNDAY II SUNDAY | https://unsplash.com/photos/a-woman-is-doing-a-yoga-pose-on-the-floor-oeXyYdiLHZY | Unsplash License
+goal-galbe.webp | Jonathan Borba | https://unsplash.com/photos/woman-wearing-gray-shirt-and-orange-leggings-H6wTktsFxik | Unsplash License
+goal-muscle-f.webp | Rodrigo Rodrigues (WOLF Λ R T) | https://unsplash.com/photos/woman-lifting-a-heavy-barbell-in-a-gym-78E-sY8mVsM | Unsplash License
 goal-muscle.webp | Anton Acosta | https://unsplash.com/photos/man-lifts-a-dumbbell-in-a-gym-QFjlC7nasr0 | Unsplash License
-goal-seche-h.webp | Arthur Edelmans | https://unsplash.com/photos/a-man-holding-a-gun-b-tXSk0Xu4M | Unsplash License
+goal-seche-f.webp | Vitaly Gariev | https://unsplash.com/photos/woman-exercising-with-battle-ropes-in-gym-0dUkfS8KOxg | Unsplash License
+goal-seche-h.webp | Salah Regouane | https://unsplash.com/photos/a-man-on-a-stationary-bike-in-a-gym-QMDTb5_Uh40 | Unsplash License
 goal-seche.webp | Photo Genius | https://unsplash.com/photos/woman-in-black-top-pulling-rope-XqxnqyqDU0k | Unsplash License
 hero.webp | Edgar Chaparro | https://unsplash.com/photos/man-wears-black-bottoms-AVOADaTBtT4 | Unsplash License
 regime-halal.webp | Mohammad Fahim | https://unsplash.com/photos/grilled-chicken-leg-with-rice-and-stir-fried-vegetables-pvqcYluq7UI | Unsplash License
@@ -77,8 +81,15 @@ repas-tartine-cacahuete.webp | The Design Lady | https://unsplash.com/photos/a-b
 repas-tofu-pdt.webp | Lee Milo | https://unsplash.com/photos/crispy-fried-tofu-cubes-sprinkled-with-green-onions-N0lnO0gZlW8 | Unsplash License
 repas-tofu-riz.webp | XinYing Lin | https://unsplash.com/photos/bowl-of-tofu-corn-broccoli-and-carrots-_VWg1YZNDnM | Unsplash License
 style-massif-f.webp | Osarodion Amenze | https://unsplash.com/photos/woman-in-white-tank-top-and-white-pants-doing-exercise-lyKYUOdvsEs | Unsplash License
-style-massif-h.webp | Osheen Turnbull | https://unsplash.com/photos/topless-man-in-black-pants-IQeA3dn-zf4 | Unsplash License
+style-massif-h.webp | Richard R | https://unsplash.com/photos/a-man-with-his-arms-crossed-sitting-on-a-bench-Ybsjs7k4PL8 | Unsplash License
 style-sec-f.webp | engin akyurt | https://unsplash.com/photos/woman-in-striped-shirt-and-skirt-k1X9PvDvMgA | Unsplash License
 style-sec-h.webp | Babarinde Tosin | https://unsplash.com/photos/muscular-man-with-afro-standing-shirtless-looking-at-the-camera-X3Zu5Xdbq_s | Unsplash License
 style-v-f.webp | Daniel Azmanov | https://unsplash.com/photos/a-woman-in-a-red-top-and-green-skirt-in-a-gym-o02WnpDL7No | Unsplash License
 style-v-h.webp | Tobi Oshinnaike | https://unsplash.com/photos/topless-man-wearing-blue-denim-jeans-Z7MKNGFnbOw | Unsplash License
+
+## Modèles et tracés
+
+| Élément | Auteur | Source | Licence |
+|---|---|---|---|
+| models/mannequin.glb (corps anatomique en 3D, simplifié et animé) | Z-Anatomy : Gauthier Kervyn, Marcin Zielinski ; d'après BodyParts3D, © The Database Center for Life Science | https://github.com/Z-Anatomy/Models-of-human-anatomy (fichiers convertis : https://github.com/ArianArsenal/anatomy-explorer) | CC BY-SA 4.0 ; BodyParts3D : CC BY-SA 2.1 Japon |
+| Cartes du corps homme et femme (tracés SVG) | ELABBASSI Hicham | https://github.com/HichamELBSI/react-native-body-highlighter | MIT |
