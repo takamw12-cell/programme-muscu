@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Essai — fiche Squat</title>
+<style>
+  :root{
+    --bg:#0e1014; --card:#181b22; --line:#2a2f3a; --txt:#f2f3f5; --mute:#9aa1ad;
+    --acc:#ff6a2b; --ok:#3ddc84; --skin:#9a623f; --skin2:#6f4429;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);
+    font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .app{max-width:430px;margin:0 auto;padding:16px 14px 90px}
+  .tag{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+  h1{font-size:30px;line-height:1.1;margin:2px 0 4px}
+  h2{font-size:15px;margin:0 0 10px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:14px}
+  .stage{position:relative;background:linear-gradient(#1d212a,#14171d);border-radius:14px;overflow:hidden}
+  .stage svg{display:block;width:100%;height:auto}
+  .cue{position:absolute;left:12px;bottom:14px;background:#000a;border-radius:999px;padding:6px 12px;font-weight:600;font-size:14px}
+  .cue b{color:var(--acc)}
+  .ctrl{display:flex;gap:8px;margin-top:10px}
+  button{font:inherit;color:var(--txt);background:#232833;border:1px solid var(--line);
+    border-radius:12px;padding:10px 14px;cursor:pointer}
+  button.on{background:var(--acc);border-color:var(--acc);color:#111;font-weight:700}
+  .muscles{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .chip{font-size:13px;padding:4px 10px;border-radius:999px;background:#ff6a2b22;color:#ffb08a;border:1px solid #ff6a2b55}
+  .chip.sec{background:#ffffff0d;color:var(--mute);border-color:var(--line)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .two figure{margin:0;background:#14171d;border-radius:12px;padding:6px 6px 8px;text-align:center}
+  .two figcaption{font-size:13px;color:var(--mute)}
+  ol,ul{margin:0;padding-left:22px}
+  li{margin:6px 0}
+  .bad li::marker{color:#ff5a5a}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .big{font-size:26px;font-weight:800}
+  .sets{display:flex;gap:10px;margin-top:12px}
+  .set{flex:1;text-align:center;padding:12px 0;border-radius:14px;background:#232833;border:1px solid var(--line)}
+  .set small{display:block;color:var(--mute);font-size:12px}
+  .set.done{background:#3ddc8422;border-color:var(--ok)}
+  .timer{margin-top:12px;display:none;align-items:center;justify-content:space-between;
+    background:#000;border-radius:14px;padding:12px 14px}
+  .timer.show{display:flex}
+  .timer .t{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}
+  .hint{margin-top:10px;font-size:14px;color:var(--ok)}
+  .note{font-size:13px;color:var(--mute);margin-top:18px;text-align:center}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="tag">Séance A · exercice 1 sur 7</div>
+  <h1>Squat barre</h1>
+  <div class="tag">3 séries · 6 à 10 répétitions · repos 2 min</div>
+
+  <div class="card">
+    <div class="stage">
+      <svg id="anim" viewBox="-190 -440 380 530" aria-label="Animation du squat"></svg>
+      <div class="cue" id="cue"></div>
+    </div>
+    <div class="ctrl">
+      <button id="play" class="on">Pause</button>
+      <button id="slow">Ralenti</button>
+    </div>
+    <div class="muscles">
+      <span class="chip">Quadriceps</span><span class="chip">Fessiers</span>
+      <span class="chip sec">Ischio-jambiers</span><span class="chip sec">Gainage</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Les deux positions</h2>
+    <div class="two">
+      <figure><svg id="p0" viewBox="-190 -440 380 530"></svg><figcaption>Départ</figcaption></figure>
+      <figure><svg id="p1" viewBox="-190 -440 380 530"></svg><figcaption>Arrivée</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Comment faire</h2>
+    <ol>
+      <li>Pose la barre sur le haut du dos. Écarte les pieds à la largeur des épaules.</li>
+      <li>Inspire et serre le ventre.</li>
+      <li>Descends en 2 secondes. Pousse les hanches vers l'arrière et les genoux vers les orteils.</li>
+      <li>Arrête quand les cuisses sont parallèles au sol.</li>
+      <li>Pousse fort dans le sol et remonte. Souffle en haut.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Erreurs à éviter</h2>
+    <ul class="bad">
+      <li>Les genoux rentrent vers l'intérieur.</li>
+      <li>Les talons se lèvent du sol.</li>
+      <li>Le dos s'arrondit en bas du mouvement.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Ta séance</h2>
+    <div class="row">
+      <div><div class="big">40 kg</div><div class="tag">Dernière fois : 40 kg × 10, 9, 8</div></div>
+      <div class="tag" style="text-align:right">But<br><span style="color:var(--txt);font-size:16px">3 × 10</span></div>
+    </div>
+    <div class="sets" id="sets">
+      <div class="set" data-r="10"><b>Série 1</b><small>toucher = fait</small></div>
+      <div class="set" data-r="10"><b>Série 2</b><small>toucher = fait</small></div>
+      <div class="set" data-r="10"><b>Série 3</b><small>toucher = fait</small></div>
+    </div>
+    <div class="timer" id="timer"><div><div class="tag">Repos</div><div class="t" id="tt">2:00</div></div><button id="skip">Passer</button></div>
+    <div class="hint" id="hint"></div>
+  </div>
+
+  <div class="note">Essai jetable. Les chiffres de la séance sont des exemples.</div>
+</div>
+
+<script>
+const rad = d => d*Math.PI/180, lerp=(a,b,t)=>a+(b-a)*t;
+const SHIN=100, THIGH=106, TORSO=122, BAR_X=22;
+
+function pose(t){
+  const a=rad(lerp(4,31,t)), b=rad(lerp(1,97,t));
+  const ankle={x:0,y:0};
+  const knee={x:SHIN*Math.sin(a), y:-SHIN*Math.cos(a)};
+  const hip={x:knee.x-THIGH*Math.sin(b), y:knee.y-THIGH*Math.cos(b)};
+  const c=Math.asin((BAR_X-hip.x)/TORSO);
+  const sh={x:hip.x+TORSO*Math.sin(c), y:hip.y-TORSO*Math.cos(c)};
+  const hc=c*0.45;
+  const head={x:sh.x+40*Math.sin(hc)+6, y:sh.y-40*Math.cos(hc)};
+  const bar={x:sh.x-Math.cos(c)*24+Math.sin(c)*-4, y:sh.y-Math.sin(c)*24+Math.cos(c)*4};
+  const armTop={x:sh.x-Math.sin(c)*14, y:sh.y+Math.cos(c)*14};
+  const elbow={x:bar.x-4-8*t, y:bar.y+44};
+  return {ankle,knee,hip,sh,head,bar,armTop,elbow,c,t};
+}
+
+const L=(p,q,w,col,o=1)=>`<line x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${q.x.toFixed(1)}" y2="${q.y.toFixed(1)}" stroke="${col}" stroke-width="${w}" stroke-linecap="round" opacity="${o}"/>`;
+const mix=(p,q,k)=>({x:lerp(p.x,q.x,k),y:lerp(p.y,q.y,k)});
+const off=(p,dx,dy=0)=>({x:p.x+dx,y:p.y+dy});
+
+function leg(P,dx,skin,short,shoe,glow){
+  const A=off(P.ankle,dx),K=off(P.knee,dx),H=off(P.hip,dx);
+  let s='';
+  s+=`<rect x="${A.x-20}" y="-14" width="78" height="24" rx="11" fill="${shoe}"/>`;
+  s+=`<rect x="${A.x-20}" y="4" width="78" height="6" rx="3" fill="#fff" opacity=".85"/>`;
+  s+=L(A,K,24,skin);
+  s+=L(K,H,36,skin);
+  s+=L(mix(K,H,.42),H,40,short);
+  if(glow){
+    s+=L(mix(K,H,.08),mix(K,H,.36),20,'#ff6a2b',(.1+.85*P.t).toFixed(2));
+    s+=`<circle cx="${(H.x-6).toFixed(1)}" cy="${(H.y+4).toFixed(1)}" r="20" fill="#ff6a2b" opacity="${(.85*P.t).toFixed(2)}"/>`;
+  }
+  return s;
+}
+
+function draw(t,guides){
+  const P=pose(t); let s='';
+  // sol
+  s+=`<rect x="-190" y="10" width="380" height="90" fill="#0b0d11"/><line x1="-190" y1="10" x2="190" y2="10" stroke="#3a4050" stroke-width="2"/>`;
+  if(guides){
+    s+=`<line x1="${BAR_X-8}" y1="-420" x2="${BAR_X-8}" y2="6" stroke="#ffffff" stroke-opacity=".22" stroke-width="2" stroke-dasharray="6 8"/>`;
+    const yk=pose(1).knee.y;
+    s+=`<line x1="-170" y1="${yk}" x2="120" y2="${yk}" stroke="#3ddc84" stroke-opacity=".5" stroke-width="2" stroke-dasharray="4 8"/>`;
+    s+=`<text x="-168" y="${yk-8}" fill="#3ddc84" font-size="13" font-family="system-ui">cuisses parallèles</text>`;
+  }
+  // disque (derrière le personnage)
+  { const b=P.bar;
+  s+=`<circle cx="${b.x}" cy="${b.y}" r="50" fill="#20242d" stroke="#cfd4dd" stroke-width="6"/>`;
+  s+=`<circle cx="${b.x}" cy="${b.y}" r="32" fill="none" stroke="#cfd4dd" stroke-opacity=".3" stroke-width="2"/>`; }
+  // jambe du fond
+  s+=leg(P,10,'#6f4429','#1d2330','#c9ccd3',false);
+  // buste
+  s+=L(P.hip,P.sh,50,'#f2f3f5');
+  s+=L(mix(P.hip,P.sh,.0),mix(P.hip,P.sh,.1),50,'#262c3a');
+  // cou + tête
+  s+=L(P.sh,P.head,18,'#9a623f');
+  const h=P.head;
+  s+=`<circle cx="${h.x}" cy="${h.y}" r="27" fill="#9a623f"/>`;
+  s+=`<path d="M ${h.x-27} ${h.y-4} A 27 27 0 0 1 ${h.x+20} ${h.y-19} L ${h.x+10} ${h.y-12} Q ${h.x-10} ${h.y-14} ${h.x-22} ${h.y+6} Z" fill="#17120f"/>`;
+  s+=`<circle cx="${h.x+13}" cy="${h.y-2}" r="3.2" fill="#111"/>`;
+  const m=P.t>.5 ? `M ${h.x+9} ${h.y+13} h 11` : `M ${h.x+8} ${h.y+11} q 6 6 12 0`;
+  s+=`<path d="${m}" stroke="#111" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+  s+=`<path d="M ${h.x-6} ${h.y+2} q -5 2 -1 8" stroke="#6f4429" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+  // jambe de devant
+  s+=leg(P,0,'#9a623f','#262c3a','#f2f3f5',true);
+  const b=P.bar;
+  s+=`<circle cx="${b.x}" cy="${b.y}" r="7" fill="#cfd4dd"/>`;
+  // bras de devant
+  s+=L(P.armTop,P.elbow,18,'#9a623f');
+  s+=L(P.elbow,b,15,'#9a623f');
+  s+=`<circle cx="${b.x}" cy="${b.y}" r="10" fill="#9a623f"/>`;
+  s+=L(P.armTop,mix(P.armTop,P.elbow,.3),22,'#f2f3f5');
+  return s;
+}
+
+document.getElementById('p0').innerHTML=draw(0,false);
+document.getElementById('p1').innerHTML=draw(1,false);
+
+// animation : descente 2 s, pause 0,3 s, montée 1,2 s, pause 0,7 s
+const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+const PH=[2,.3,1.2,.7], TOT=PH.reduce((a,b)=>a+b);
+let clock=0,last=null,playing=true,speed=1;
+const svg=document.getElementById('anim'),cue=document.getElementById('cue');
+function frame(now){
+  if(last!==null&&playing) clock+=(now-last)/1000*speed;
+  last=now;
+  let u=clock%TOT,t,txt;
+  if(u<PH[0]){t=ease(u/PH[0]);txt='<b>Descends</b> en 2 secondes';}
+  else if(u<PH[0]+PH[1]){t=1;txt='Cuisses <b>parallèles</b>';}
+  else if(u<PH[0]+PH[1]+PH[2]){t=1-ease((u-PH[0]-PH[1])/PH[2]);txt='<b>Pousse</b> dans le sol';}
+  else{t=0;txt='Souffle. <b>Serre le ventre</b>';}
+  svg.innerHTML=draw(t,true); cue.innerHTML=txt;
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+const pb=document.getElementById('play'),sb=document.getElementById('slow');
+pb.onclick=()=>{playing=!playing;pb.textContent=playing?'Pause':'Lecture';pb.classList.toggle('on',playing)};
+sb.onclick=()=>{speed=speed===1?.4:1;sb.classList.toggle('on',speed!==1)};
+
+// séance : cases et minuteur
+let iv=null,left=0;const tm=document.getElementById('timer'),tt=document.getElementById('tt'),hint=document.getElementById('hint');
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function stop(){clearInterval(iv);tm.classList.remove('show')}
+function rest(){stop();left=120;tt.textContent=fmt(left);tm.classList.add('show');
+  iv=setInterval(()=>{left--;tt.textContent=fmt(left);if(left<=0){stop();navigator.vibrate&&navigator.vibrate([200,100,200])}},1000)}
+document.getElementById('skip').onclick=stop;
+document.querySelectorAll('.set').forEach(el=>el.onclick=()=>{
+  el.classList.toggle('done');
+  el.querySelector('small').textContent=el.classList.contains('done')?'40 kg × '+el.dataset.r:'toucher = fait';
+  const n=document.querySelectorAll('.set.done').length;
+  if(el.classList.contains('done')&&n<3) rest(); else stop();
+  hint.textContent=n===3?'3 × 10 réussi. La prochaine fois : 45 kg.':'';
+});
+</script>
+</body>
+</html>

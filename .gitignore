@@ -1,0 +1,5 @@
+node_modules
+dist
+.superpowers
+essai3d/Xbot.glb
+app/public/_mocap/
